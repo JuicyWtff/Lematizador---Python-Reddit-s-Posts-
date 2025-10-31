@@ -71,5 +71,23 @@ def procesar_subreddit(subreddit_name, limit):
     print(f"Archivo guardado en: {vocab_path}")
 
     #ARCHIVOS JSON POR DOCUMENTO
+    num_docs = 0
+    for i, lemas in enumerate(corpus_lematizado):
+        doc_bow = {}
+
+        for lema in lemas:
+            lema_id = vocabulario[lema]
+            lema_id_str = str(lema_id)
+            doc_bow[lema_id_str] = doc_bow.get(lema_id_str,0)+1
+
+        if doc_bow:
+            num_docs +=1
+            doc_path = os.path.join(doc_dir, f"doc_{i}.json")
+            with open(doc_path, 'w', encoding='utf-8') as f:
+                json.dump(doc_bow, f, ensure_ascii = False, indent = 2)
+
+    print(f"Documentos creados {num_docs} documentos guardados")
+    print(f"Archivos guardados en: {doc_dir}")
+
 
 
