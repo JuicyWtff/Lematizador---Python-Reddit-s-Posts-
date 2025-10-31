@@ -12,7 +12,7 @@ CLIENT_ID = os.getenv("REDDIT_CLIENT_ID")
 CLIENT_SECRET = os.getenv("REDDIT_CLIENT_SECRET")
 USER_AGENT = os.getenv("REDDIT_USER_AGENT")
 
-SUBREDDIT = " "
+SUBREDDIT = "mexico"
 POSTS = 100 #Número de post's totales
 
 output_dir = f"corpus_{SUBREDDIT}"
@@ -47,7 +47,7 @@ def procesar_subreddit(subreddit_name, limit):
 
     for post in subreddit.hot(limit = limit):
         if not post.stickied:
-            text = post.tittle + " "+post.selftext
+            text = post.title + " "+post.selftext
             corpus.append(text)
     
     print(f"Descarga completada{len(corpus)} posts obtenidos.")
@@ -90,4 +90,5 @@ def procesar_subreddit(subreddit_name, limit):
     print(f"Archivos guardados en: {doc_dir}")
 
 
-
+if __name__ == "__main__":
+    procesar_subreddit(SUBREDDIT, POSTS)
