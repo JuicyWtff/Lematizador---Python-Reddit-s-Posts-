@@ -23,6 +23,16 @@ os.makedirs(doc_dir, exist_ok = True)
 nlp = spacy.load("es_core_news_md")
 print("Modelo cargado")
 
+def limpiar(texto):
+    text = re.sub(r'[^\w\s]','', texto.lower())
+
+    doc = nlp(text)
+
+    lemas = []
+    for token in doc:
+        if not token.is_stop and token.is_alpha and len(token.lemma_) > 2:
+            lemas.append(token.lemma_)
+    return lemas
 
 def procesar_subreddit(subreddit_name, limit):
     reddit = praw.Reddit(
@@ -45,5 +55,21 @@ def procesar_subreddit(subreddit_name, limit):
     vocabulario = {}
     corpus_lematizado = []
 
+    for texto_post in corpus:
+        lemas = limpiar(texto_post)
+        corpus_lematizado.append(lemas)
+
+        for lema in lemas:
+            if lema not in vocabulario:
+                vocabulario[lema] = len(vocabulario)
+    
+    vocab_path = os.path.join(output_dir, "vocabulario.json")
+    with open(vocab_path, 'w', encoding='utf-8') as f:
+        json.dump(vocabulario, f, ensure_ascii = False, indent=2)
+    
+    print(f"Vocabulario creado {len(vocabulario)} palabras únicas")
+    print(f"Archivo guardado en: {vocab_path}")
+
+    #ARCHIVOS JSON POR DOCUMENTO
 
 
