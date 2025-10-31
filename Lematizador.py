@@ -50,7 +50,7 @@ def procesar_subreddit(subreddit_name, limit):
             text = post.title + " "+post.selftext
             corpus.append(text)
     
-    print(f"Descarga completada{len(corpus)} posts obtenidos.")
+    print(f"Descarga completada {len(corpus)} posts obtenidos.")
 
     vocabulario = {}
     corpus_lematizado = []
